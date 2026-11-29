@@ -12,6 +12,8 @@ def decode_result(result):
  else:
   if len(result.content)!=1 or getattr(result.content[0],"type",None)!="text":raise ValueError("unexpected tool result")
   obj=json.loads(result.content[0].text)
+ if isinstance(obj,dict) and set(obj)=={"result"} and isinstance(obj["result"],str):
+  obj=json.loads(obj["result"])
  if not isinstance(obj,dict):raise ValueError("expected JSON object")
  return obj
 class TransportTest(unittest.TestCase):
