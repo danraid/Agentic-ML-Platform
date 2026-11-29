@@ -1,0 +1,3 @@
+# M1 CPU regression reference
+
+Terminal state: reproducible train/test separation, ordinary least squares fit using training labels only, mean baseline and held-out MAE/RMSE, immutable content-derived model identifiers, prediction and evaluation via a typed service. A standard-library local implementation is chosen over container orchestration at this milestone to isolate mathematical correctness and contracts; no claim of production isolation, multi-tenancy, persistent registry, REST/MCP or natural-language orchestration. Tests include held-out-label perturbation, determinism and unsupported requests. Only original synthetic data. Next eligible milestone: persistent registry and bounded worker isolation; do not expose this service remotely yet.
