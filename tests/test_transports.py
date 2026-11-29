@@ -5,6 +5,15 @@ from transport import invoke
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 SPEC={"task":"regression","dataset_id":"synthetic-1","target":"y","metric":"mae","split":"random","seed":42}
+def decode_result(result):
+ if result.is_error:raise ValueError("tool returned error")
+ if result.structured_content is not None:
+  obj=result.structured_content
+ else:
+  if len(result.content)!=1 or getattr(result.content[0],"type",None)!="text":raise ValueError("unexpected tool result")
+  obj=json.loads(result.content[0].text)
+ if not isinstance(obj,dict):raise ValueError("expected JSON object")
+ return obj
 class TransportTest(unittest.TestCase):
  def test_rest(self):
   with tempfile.TemporaryDirectory() as d:
@@ -40,9 +49,12 @@ class MCPTransportTest(unittest.IsolatedAsyncioTestCase):
     self.assertEqual({t.name for t in tools.tools},{"profile","train","evaluate","predict"})
     r=await client.call_tool("train",SPEC)
     self.assertFalse(r.is_error,r.content)
-    ident=r.structured_content["model_id"]
+    trained=decode_result(r)
+    self.assertEqual(set(trained),{"model_id","evaluation"})
+    ident=trained["model_id"]
+    self.assertEqual(trained["evaluation"],invoke(db,"evaluate",{"model_id":ident}))
     r=await client.call_tool("predict",{"model_id":ident,"values":[1.,2.]})
     self.assertFalse(r.is_error,r.content)
-    self.assertEqual(r.structured_content,invoke(db,"predict",{"model_id":ident,"values":[1.,2.]}))
+    self.assertEqual(decode_result(r),invoke(db,"predict",{"model_id":ident,"values":[1.,2.]}))
     r=await client.call_tool("evaluate",{"model_id":"bad"})
     self.assertTrue(r.is_error)

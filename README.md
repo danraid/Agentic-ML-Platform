@@ -15,3 +15,7 @@ Run `python demo.py` or `python -m unittest discover -s tests -v` on POSIX Pytho
 ## M3 local adapters
 
 Install `python -m pip install -r requirements-mcp.txt`. Run `python rest_server.py --registry models.sqlite` for loopback HTTP or configure an MCP client to launch `python mcp_server.py` via stdio. See [the transport contract](docs/M3-transports.md). No remote or untrusted deployment is supported. CI status determines whether the milestone passes.
+
+## M4 prompt-to-specification prototype
+
+Run `python planner.py 'Train a regression model on synthetic-1 to predict y using MAE with random split and seed 42.'` to obtain a plan. Re-run the same command with `--approve <plan_id>` to execute it. The Portuguese controlled grammar is also supported. This is a deterministic baseline, not an unrestricted natural-language model. See [M4 scope](docs/M4-planner.md).
