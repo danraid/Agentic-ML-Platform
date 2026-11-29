@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "tasks": [
+    "regression",
+    "classification",
+    "forecasting"
+  ],
+  "operations": [
+    "profile",
+    "train",
+    "evaluate",
+    "predict",
+    "register"
+  ],
+  "isolation": "per-job",
+  "default_data_policy": "synthetic_or_licensed_public",
+  "status": "PROPOSED"
+}
