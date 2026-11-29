@@ -19,3 +19,7 @@ Install `python -m pip install -r requirements-mcp.txt`. Run `python rest_server
 ## M4 prompt-to-specification prototype
 
 Run `python planner.py 'Train a regression model on synthetic-1 to predict y using MAE with random split and seed 42.'` to obtain a plan. Re-run the same command with `--approve <plan_id>` to execute it. The Portuguese controlled grammar is also supported. This is a deterministic baseline, not an unrestricted natural-language model. See [M4 scope](docs/M4-planner.md).
+
+## M5 LLM proposal adapter
+
+See [M5 configuration, bounded execution and benchmark scope](docs/M5-llm-planner.md). The optional real-provider benchmark compares the same six public synthetic prompts with the controlled-language baseline. The application validates every proposed job and binds execution to a separately approved plan. No paid calls occur unless explicitly enabled and a credential is configured.

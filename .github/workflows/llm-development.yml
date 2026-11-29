@@ -1,0 +1,34 @@
+name: Bounded prompt-to-ML development comparison
+on:
+  push:
+    branches: [main]
+    paths: ['llm_planner.py','benchmarks/**','.github/workflows/llm-development.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prompt-development
+  cancel-in-progress: false
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_llm_planner.py -v
+      - name: Run bounded comparison
+        env:
+          ENABLE_LLM_LIVE: ${{ vars.ENABLE_LLM_LIVE }}
+          ML_LLM_PROVIDER: ${{ vars.ML_LLM_PROVIDER }}
+          ML_LLM_MODEL: ${{ vars.ML_LLM_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python benchmarks/run_prompt_development.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prompt-development-evidence
+          path: evidence/prompt-development.json
