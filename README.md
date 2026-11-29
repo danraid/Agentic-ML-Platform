@@ -11,3 +11,7 @@ The programme is independent and vendor-neutral. Do not name, cite, describe, be
 ## Local prototype (M2)
 
 Run `python demo.py` or `python -m unittest discover -s tests -v` on POSIX Python 3.12. `Service(registry_path='models.sqlite')` persists validated model receipts locally; call `close()` after use. Training uses a fixed resource-limited subprocess. No production sandbox or remote endpoint is provided.
+
+## M3 local adapters
+
+Install `python -m pip install -r requirements-mcp.txt`. Run `python rest_server.py --registry models.sqlite` for loopback HTTP or configure an MCP client to launch `python mcp_server.py` via stdio. See [the transport contract](docs/M3-transports.md). No remote or untrusted deployment is supported. CI status determines whether the milestone passes.

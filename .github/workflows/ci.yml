@@ -1,4 +1,4 @@
-name: CPU reference runtime validation
+name: Runtime and local transport validation
 on:
   push:
     branches: [main]
@@ -8,18 +8,20 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check -r requirements-mcp.txt
       - run: python -m unittest discover -s tests -v
       - run: |
           mkdir -p evidence
           python demo.py > evidence/runtime-demo.json
+          python -m pip freeze > evidence/dependencies.txt
           cat evidence/runtime-demo.json
       - uses: actions/upload-artifact@v4
         with:
           name: runtime-evidence
-          path: evidence/runtime-demo.json
+          path: evidence/
